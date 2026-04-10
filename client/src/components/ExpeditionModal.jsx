@@ -18,6 +18,12 @@ export function ExpeditionModal({ result, onClose }) {
           </>
         ) : null}
 
+        {result.expedition.xpEarned > 0 && (
+          <div className="xp-float" key={result.expedition.xpEarned}>
+            +{result.expedition.xpEarned} XP
+          </div>
+        )}
+
         <div className="modal-copy">
           <p className="eyebrow">Rapport d'expedition</p>
           <h2>{result.expedition.summary}</h2>

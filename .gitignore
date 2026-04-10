@@ -4,3 +4,4 @@ dist
 .env
 server/.env
 client/.env
+.postgres-data/

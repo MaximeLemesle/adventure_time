@@ -279,7 +279,7 @@ app.put("/api/sessions/:id/end", async (req, res) => {
     orderBy: { levelRequired: "asc" },
   });
 
-  const outcome = computeSessionOutcome({
+  const outcome = await computeSessionOutcome({
     session,
     zone: session.zone,
     character,
@@ -315,6 +315,7 @@ app.put("/api/sessions/:id/end", async (req, res) => {
         xp: progression.character.xp,
         xpToNextLevel: progression.character.xpToNextLevel,
         skinId: progression.character.skinId,
+        xpTotal: { increment: outcome.xpEarned },
       },
       include: { skin: true },
     });
@@ -421,6 +422,45 @@ app.get("/api/expeditions/:sessionId", async (req, res) => {
   }
 
   return res.json(expedition);
+});
+
+app.get("/api/stats", async (req, res) => {
+  const userId = req.auth.sub;
+
+  const [character, sessions] = await Promise.all([
+    prisma.character.findUnique({ where: { userId } }),
+    prisma.session.findMany({
+      where: { userId },
+      include: { zone: true },
+    }),
+  ]);
+
+  if (!character) {
+    return res.status(404).json({ message: "Personnage introuvable." });
+  }
+
+  const completed = sessions.filter((s) => s.status === "completed");
+  const totalSeconds = completed.reduce((sum, s) => sum + (s.durationSeconds ?? 0), 0);
+
+  const zoneCountMap = {};
+  completed.forEach((s) => {
+    if (!s.zone) return;
+    if (!zoneCountMap[s.zoneId]) zoneCountMap[s.zoneId] = { zone: s.zone, count: 0 };
+    zoneCountMap[s.zoneId].count += 1;
+  });
+
+  const favoriteEntry =
+    Object.values(zoneCountMap).sort((a, b) => b.count - a.count)[0] ?? null;
+
+  return res.json({
+    totalSessions: sessions.length,
+    completedSessions: completed.length,
+    totalSeconds,
+    xpTotal: character.xpTotal,
+    favoriteZone: favoriteEntry
+      ? { ...favoriteEntry.zone, count: favoriteEntry.count }
+      : null,
+  });
 });
 
 app.use((err, _req, res, _next) => {

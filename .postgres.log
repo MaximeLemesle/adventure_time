@@ -24,3 +24,47 @@
 2026-04-10 11:37:52.232 CEST [11431] LOG:  all server processes terminated; reinitializing
 2026-04-10 11:37:52.235 CEST [11431] FATAL:  could not stat data directory "/Applications/Flutter/14_adventure_time_codex/.postgres-data": No such file or directory
 2026-04-10 11:37:52.236 CEST [11431] LOG:  database system is shut down
+2026-04-10 12:10:01.916 CEST [69513] LOG:  starting PostgreSQL 18.3 (Homebrew) on aarch64-apple-darwin25.2.0, compiled by Apple clang version 17.0.0 (clang-1700.6.3.2), 64-bit
+2026-04-10 12:10:01.917 CEST [69513] LOG:  listening on IPv4 address "127.0.0.1", port 5433
+2026-04-10 12:10:01.917 CEST [69513] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5433"
+2026-04-10 12:10:01.922 CEST [69519] LOG:  database system was interrupted; last known up at 2026-04-10 11:22:51 CEST
+2026-04-10 12:10:01.986 CEST [69519] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-04-10 12:10:01.989 CEST [69519] LOG:  redo starts at 0/1C7E3F0
+2026-04-10 12:10:01.992 CEST [69519] LOG:  invalid record length at 0/1C80DC0: expected at least 24, got 0
+2026-04-10 12:10:01.992 CEST [69519] LOG:  redo done at 0/1C80D48 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-04-10 12:10:01.993 CEST [69517] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-04-10 12:10:01.995 CEST [69517] LOG:  checkpoint complete: wrote 17 buffers (0.1%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.002 s; sync files=19, longest=0.001 s, average=0.001 s; distance=10 kB, estimate=10 kB; lsn=0/1C80DC0, redo lsn=0/1C80DC0
+2026-04-10 12:10:01.995 CEST [69513] LOG:  database system is ready to accept connections
+2026-04-10 12:15:01.995 CEST [69517] LOG:  checkpoint starting: time
+2026-04-10 12:15:03.925 CEST [69517] LOG:  checkpoint complete: wrote 19 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.926 s, sync=0.002 s, total=1.931 s; sync files=20, longest=0.001 s, average=0.001 s; distance=12 kB, estimate=12 kB; lsn=0/1C840D0, redo lsn=0/1C84078
+2026-04-10 12:25:01.932 CEST [69517] LOG:  checkpoint starting: time
+2026-04-10 12:25:03.368 CEST [69517] LOG:  checkpoint complete: wrote 14 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.419 s, sync=0.002 s, total=1.438 s; sync files=15, longest=0.001 s, average=0.001 s; distance=10 kB, estimate=12 kB; lsn=0/1C869E0, redo lsn=0/1C86950
+2026-04-10 12:35:01.372 CEST [69517] LOG:  checkpoint starting: time
+2026-04-10 12:35:03.306 CEST [69517] LOG:  checkpoint complete: wrote 19 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.927 s, sync=0.002 s, total=1.935 s; sync files=18, longest=0.001 s, average=0.001 s; distance=92 kB, estimate=92 kB; lsn=0/1C9DD70, redo lsn=0/1C9DCE0
+2026-04-10 12:38:19.562 CEST [73230] ERROR:  update or delete on table "user" violates RESTRICT setting of foreign key constraint "character_user_id_fkey" on table "character"
+2026-04-10 12:38:19.562 CEST [73230] DETAIL:  Key (id_user)=(39) is referenced from table "character".
+2026-04-10 12:38:19.562 CEST [73230] STATEMENT:  DELETE FROM "public"."user" WHERE ("public"."user"."id_user" = $1 AND 1=1) RETURNING "public"."user"."id_user", "public"."user"."username", "public"."user"."email", "public"."user"."password_hash", "public"."user"."created_at"
+2026-04-10 12:40:01.309 CEST [69517] LOG:  checkpoint starting: time
+2026-04-10 12:40:02.130 CEST [69517] LOG:  checkpoint complete: wrote 8 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.813 s, sync=0.002 s, total=0.822 s; sync files=9, longest=0.001 s, average=0.001 s; distance=6 kB, estimate=84 kB; lsn=0/1C9F5B8, redo lsn=0/1C9F560
+2026-04-10 12:50:01.132 CEST [69517] LOG:  checkpoint starting: time
+2026-04-10 12:50:02.958 CEST [69517] LOG:  checkpoint complete: wrote 18 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.821 s, sync=0.001 s, total=1.826 s; sync files=19, longest=0.001 s, average=0.001 s; distance=13 kB, estimate=77 kB; lsn=0/1CA2B28, redo lsn=0/1CA2AD0
+2026-04-10 12:55:01.959 CEST [69517] LOG:  checkpoint starting: time
+2026-04-10 12:55:02.573 CEST [69517] LOG:  checkpoint complete: wrote 6 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.610 s, sync=0.001 s, total=0.615 s; sync files=7, longest=0.001 s, average=0.001 s; distance=5 kB, estimate=69 kB; lsn=0/1CA3F90, redo lsn=0/1CA3F38
+2026-04-10 13:00:01.574 CEST [69517] LOG:  checkpoint starting: time
+2026-04-10 13:00:02.087 CEST [69517] LOG:  checkpoint complete: wrote 5 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.509 s, sync=0.001 s, total=0.514 s; sync files=6, longest=0.001 s, average=0.001 s; distance=6 kB, estimate=63 kB; lsn=0/1CA5930, redo lsn=0/1CA58D8
+2026-04-10 14:00:01.108 CEST [69517] LOG:  checkpoint starting: time
+2026-04-10 14:00:01.823 CEST [69517] LOG:  checkpoint complete: wrote 7 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.712 s, sync=0.001 s, total=0.717 s; sync files=8, longest=0.001 s, average=0.001 s; distance=7 kB, estimate=57 kB; lsn=0/1CA7738, redo lsn=0/1CA76E0
+2026-04-10 15:05:01.835 CEST [69517] LOG:  checkpoint starting: time
+2026-04-10 15:05:01.945 CEST [69517] LOG:  checkpoint complete: wrote 1 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.104 s, sync=0.001 s, total=0.110 s; sync files=1, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=52 kB; lsn=0/1CA7A28, redo lsn=0/1CA79D0
+2026-04-10 15:10:01.949 CEST [69517] LOG:  checkpoint starting: time
+2026-04-10 15:10:02.966 CEST [69517] LOG:  checkpoint complete: wrote 10 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.013 s, sync=0.001 s, total=1.019 s; sync files=11, longest=0.001 s, average=0.001 s; distance=6 kB, estimate=47 kB; lsn=0/1CA9550, redo lsn=0/1CA94F8
+2026-04-10 15:40:01.970 CEST [69517] LOG:  checkpoint starting: time
+2026-04-10 15:40:02.486 CEST [69517] LOG:  checkpoint complete: wrote 5 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.507 s, sync=0.001 s, total=0.517 s; sync files=6, longest=0.001 s, average=0.001 s; distance=6 kB, estimate=43 kB; lsn=0/1CAB018, redo lsn=0/1CAAFC0
+2026-04-10 15:45:01.488 CEST [69517] LOG:  checkpoint starting: time
+2026-04-10 15:45:01.596 CEST [69517] LOG:  checkpoint complete: wrote 1 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.103 s, sync=0.001 s, total=0.110 s; sync files=1, longest=0.001 s, average=0.001 s; distance=1 kB, estimate=39 kB; lsn=0/1CAB620, redo lsn=0/1CAB5C8
+2026-04-10 17:15:01.624 CEST [69517] LOG:  checkpoint starting: time
+2026-04-10 17:15:02.341 CEST [69517] LOG:  checkpoint complete: wrote 7 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.711 s, sync=0.001 s, total=0.719 s; sync files=8, longest=0.001 s, average=0.001 s; distance=8 kB, estimate=36 kB; lsn=0/1CAD730, redo lsn=0/1CAD6D8
+2026-04-10 19:40:01.374 CEST [69517] LOG:  checkpoint starting: time
+2026-04-10 19:40:02.391 CEST [69517] LOG:  checkpoint complete: wrote 10 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.012 s, sync=0.001 s, total=1.018 s; sync files=11, longest=0.001 s, average=0.001 s; distance=12 kB, estimate=33 kB; lsn=0/1CB08E0, redo lsn=0/1CB0888
+2026-04-10 19:55:01.393 CEST [69517] LOG:  checkpoint starting: time
+2026-04-10 19:55:01.909 CEST [69517] LOG:  checkpoint complete: wrote 5 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.509 s, sync=0.002 s, total=0.517 s; sync files=6, longest=0.001 s, average=0.001 s; distance=7 kB, estimate=31 kB; lsn=0/1CB24F0, redo lsn=0/1CB2498

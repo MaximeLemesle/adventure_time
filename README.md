@@ -58,6 +58,57 @@ npm run dev:client
 
 ---
 
+## Fonctionnalité IA — Ollama
+
+Les rapports d'expédition sont générés par un modèle de langage local (Mistral via Ollama). **C'est optionnel** : si Ollama n'est pas démarré, le jeu fonctionne normalement avec un template de fallback.
+
+### Installation (macOS)
+
+```bash
+brew install ollama
+```
+
+### Démarrage et téléchargement du modèle
+
+```bash
+ollama serve          # démarre le serveur sur localhost:11434
+ollama pull mistral   # télécharge le modèle (~4 Go, une seule fois)
+```
+
+### Vérifier qu'Ollama est actif
+
+```bash
+# Le serveur doit répondre
+curl http://localhost:11434
+
+# Test de génération (doit retourner du texte)
+curl http://localhost:11434/api/generate \
+  -d '{"model":"mistral","prompt":"Dis bonjour","stream":false}'
+```
+
+### Vérifier qu'Ollama est utilisé par le jeu
+
+Après avoir terminé une session, regarde la console du serveur (`npm run dev:server`) :
+
+```
+# IA utilisée ✅
+[Ollama] Rapport généré par IA pour Aldric dans Les Hautes Terres
+
+# IA indisponible, fallback template ⚠️
+[Ollama] Indisponible, utilisation du template de fallback : fetch failed
+```
+
+La réponse de `PUT /api/sessions/:id/end` contient aussi `expedition.generatedByAI: true/false`.
+
+### Variables d'environnement
+
+| Variable | Valeur par défaut | Description |
+|---|---|---|
+| `OLLAMA_URL` | `http://localhost:11434` | URL du serveur Ollama |
+| `OLLAMA_MODEL` | `mistral` | Modèle à utiliser |
+
+---
+
 ## Prisma Studio
 
 Depuis la racine du projet :

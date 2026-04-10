@@ -24,6 +24,7 @@ model Character {
   name          String
   level         Int      @default(1)
   xp            Int      @default(0)
+  xpTotal       Int      @default(0)    @map("xp_total")
   xpToNextLevel Int      @default(100) @map("xp_to_next_level")
   createdAt     DateTime @default(now()) @map("created_at")
   userId        Int      @unique @map("user_id")

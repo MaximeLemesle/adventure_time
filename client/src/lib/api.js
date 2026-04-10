@@ -1,21 +1,29 @@
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000/api";
 
 async function request(path, options = {}) {
-  const response = await fetch(`${API_URL}${path}`, {
-    headers: {
-      "Content-Type": "application/json",
-      ...(options.token ? { Authorization: `Bearer ${options.token}` } : {}),
-      ...(options.headers ?? {}),
-    },
-    method: options.method || "GET",
-    body: options.body ? JSON.stringify(options.body) : undefined,
-  });
+  let response;
+
+  try {
+    response = await fetch(`${API_URL}${path}`, {
+      headers: {
+        "Content-Type": "application/json",
+        ...(options.token ? { Authorization: `Bearer ${options.token}` } : {}),
+        ...(options.headers ?? {}),
+      },
+      method: options.method || "GET",
+      body: options.body ? JSON.stringify(options.body) : undefined,
+    });
+  } catch {
+    throw new Error(
+      "Impossible de joindre le serveur. Vérifie qu'il est bien démarré avec npm run dev:server.",
+    );
+  }
 
   const isJson = response.headers.get("content-type")?.includes("application/json");
   const payload = isJson ? await response.json() : null;
 
   if (!response.ok) {
-    throw new Error(payload?.message || "Erreur API");
+    throw new Error(payload?.message || "Une erreur inattendue est survenue, réessaie.");
   }
 
   return payload;
@@ -33,6 +41,7 @@ export const api = {
   endSession: (token, sessionId) => request(`/sessions/${sessionId}/end`, { token, method: "PUT" }),
   cancelSession: (token, sessionId) =>
     request(`/sessions/${sessionId}/cancel`, { token, method: "PUT" }),
+  getStats: (token) => request("/stats", { token }),
 };
 
 export { API_URL };

@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { AdventureStage } from "./components/AdventureStage.jsx";
-import { AuthPanel } from "./components/AuthPanel.jsx";
+import { AuthScreen } from "./components/AuthScreen.jsx";
 import { ExpeditionModal } from "./components/ExpeditionModal.jsx";
+import { LoreScreen } from "./components/LoreScreen.jsx";
+import { StatsPage } from "./components/StatsPage.jsx";
+import { TutorialOverlay } from "./components/TutorialOverlay.jsx";
 import { api, API_URL } from "./lib/api.js";
+import { playSessionEnd, playSessionStart } from "./lib/sounds.js";
 
 const TOKEN_KEY = "adventure-time-token";
 
@@ -12,7 +16,10 @@ function getStoredToken() {
 
 export default function App() {
   const [token, setToken] = useState(() => getStoredToken());
-  const [authMode, setAuthMode] = useState("register");
+  const [showLore, setShowLore] = useState(false);
+  const [showTutorial, setShowTutorial] = useState(
+    () => !window.localStorage.getItem("adventure-time-tutorial-seen"),
+  );
   const [character, setCharacter] = useState(null);
   const [zones, setZones] = useState([]);
   const [skins, setSkins] = useState([]);
@@ -25,6 +32,7 @@ export default function App() {
   const [error, setError] = useState("");
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [isMoving, setIsMoving] = useState(false);
+  const [view, setView] = useState("game");
   const movementTimeoutRef = useRef(null);
 
   useEffect(() => {
@@ -151,15 +159,28 @@ export default function App() {
     };
   }, []);
 
-  async function handleAuthSubmit(payload) {
+  async function handleLogin(payload) {
     setLoading(true);
     setError("");
-
     try {
-      const result =
-        authMode === "register" ? await api.register(payload) : await api.login(payload);
+      const result = await api.login(payload);
       window.localStorage.setItem(TOKEN_KEY, result.token);
       setToken(result.token);
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleRegister(payload) {
+    setLoading(true);
+    setError("");
+    try {
+      const result = await api.register(payload);
+      window.localStorage.setItem(TOKEN_KEY, result.token);
+      setToken(result.token);
+      setShowLore(true);
     } catch (requestError) {
       setError(requestError.message);
     } finally {
@@ -218,6 +239,7 @@ export default function App() {
 
     try {
       const session = await api.startSession(token, { zoneId: selectedZoneId });
+      playSessionStart();
       setActiveSession(session);
       setSessions((current) => [session, ...current.filter((entry) => entry.id !== session.id)]);
     } catch (requestError) {
@@ -237,6 +259,7 @@ export default function App() {
 
     try {
       const result = await api.endSession(token, activeSession.id);
+      playSessionEnd();
       setCharacter(result.character);
       setExpeditionResult(result);
       setActiveSession(null);
@@ -264,19 +287,24 @@ export default function App() {
     setSelectedZoneId(null);
     setExpeditionResult(null);
     setError("");
+    setView("game");
+    setShowTutorial(!window.localStorage.getItem("adventure-time-tutorial-seen"));
+  }
+
+  function handleTutorialDismiss() {
+    window.localStorage.setItem("adventure-time-tutorial-seen", "1");
+    setShowTutorial(false);
   }
 
   if (!token) {
     return (
-      <main className="auth-shell">
-        <AuthPanel
-          mode={authMode}
-          onModeChange={setAuthMode}
-          onSubmit={handleAuthSubmit}
-          loading={loading}
-          error={error}
-        />
-      </main>
+      <AuthScreen
+        onLogin={handleLogin}
+        onRegister={handleRegister}
+        loading={loading}
+        error={error}
+        onClearError={() => setError("")}
+      />
     );
   }
 
@@ -291,6 +319,26 @@ export default function App() {
     );
   }
 
+  if (showLore) {
+    return <LoreScreen character={character} onComplete={() => setShowLore(false)} />;
+  }
+
+  if (view === "stats") {
+    return (
+      <StatsPage
+        sessions={sessions}
+        character={character}
+        token={token}
+        onBack={() => setView("game")}
+      />
+    );
+  }
+
+  const currentZoneId = activeSession?.zone?.id ?? selectedZoneId;
+  const zoneSessionCount = sessions.filter(
+    (s) => s.zoneId === currentZoneId && s.status === "completed",
+  ).length;
+
   return (
     <>
       <AdventureStage
@@ -301,18 +349,20 @@ export default function App() {
         elapsedSeconds={elapsedSeconds}
         isMoving={isMoving}
         loading={loading}
-        sessions={sessions}
-        skins={skins}
+        zoneSessionCount={zoneSessionCount}
         onMoveToZone={handleMoveToZone}
         onMoveRelative={handleMoveRelative}
         onStartSession={handleStartSession}
         onEndSession={handleEndSession}
         onLogout={handleLogout}
+        onShowStats={() => setView("stats")}
       />
 
       {error ? <div className="floating-error">{error}</div> : null}
 
       <ExpeditionModal result={expeditionResult} onClose={() => setExpeditionResult(null)} />
+
+      {showTutorial && <TutorialOverlay onDismiss={handleTutorialDismiss} />}
     </>
   );
 }

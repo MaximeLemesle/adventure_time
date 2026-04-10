@@ -44,7 +44,7 @@ export function applyXp(character, earnedXp, skins) {
   return { character, leveledUp, equippedSkin: bestSkin ?? null };
 }
 
-export function computeSessionOutcome({ session, zone, character, endedAt }) {
+export async function computeSessionOutcome({ session, zone, character, endedAt }) {
   const durationSeconds = Math.max(
     0,
     Math.round((endedAt.getTime() - new Date(session.startedAt).getTime()) / 1000),
@@ -53,7 +53,7 @@ export function computeSessionOutcome({ session, zone, character, endedAt }) {
   const xpEarned =
     durationSeconds < MIN_SECONDS_FOR_REWARD ? 0 : Math.round(rewardedMinutes * zone.xpPerMinute);
 
-  const report = buildExpeditionReport({
+  const report = await buildExpeditionReport({
     zone,
     durationSeconds,
     xpEarned,
@@ -67,7 +67,72 @@ export function computeSessionOutcome({ session, zone, character, endedAt }) {
   };
 }
 
-export function buildExpeditionReport({ zone, durationSeconds, xpEarned, characterName }) {
+export async function buildExpeditionReport({ zone, durationSeconds, xpEarned, characterName }) {
+  try {
+    const report = await buildExpeditionReportWithAI({ zone, durationSeconds, xpEarned, characterName });
+    console.log("[Ollama] Rapport généré par IA pour", characterName, "dans", zone.name);
+    return { ...report, generatedByAI: true };
+  } catch (err) {
+    console.warn("[Ollama] Indisponible, utilisation du template de fallback :", err.message);
+    return { ...buildExpeditionReportTemplate({ zone, durationSeconds, xpEarned, characterName }), generatedByAI: false };
+  }
+}
+
+async function buildExpeditionReportWithAI({ zone, durationSeconds, xpEarned, characterName }) {
+  const ollamaUrl = process.env.OLLAMA_URL || "http://localhost:11434";
+  const model = process.env.OLLAMA_MODEL || "mistral";
+  const minutes = Math.max(1, Math.round(durationSeconds / 60));
+
+  const prompt = `Tu es le narrateur d'un jeu de rôle médiéval-fantastique.
+Un aventurier nommé ${characterName} vient de rentrer d'une expédition dans la zone "${zone.name}" (${zone.ambiance}).
+La session a duré ${minutes} minute${minutes > 1 ? "s" : ""}. Il a gagné ${xpEarned} XP.
+
+Génère un rapport d'expédition immersif en JSON avec ce format exact :
+{
+  "summary": "Une phrase résumant le retour du héros (max 120 caractères)",
+  "events": [
+    "Événement 1 : entrée dans la zone",
+    "Événement 2 : déroulement de l'expédition",
+    "Événement 3 : bilan au retour"
+  ]
+}
+
+Réponds uniquement avec le JSON, sans texte supplémentaire.`;
+
+  const response = await fetch(`${ollamaUrl}/api/generate`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ model, prompt, stream: false }),
+    signal: AbortSignal.timeout(15000),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Ollama a répondu avec le statut ${response.status}`);
+  }
+
+  const data = await response.json();
+  const raw = data.response?.trim();
+
+  if (!raw) {
+    throw new Error("Réponse vide reçue d'Ollama");
+  }
+
+  // Extraction robuste du JSON même si le modèle ajoute du texte autour
+  const jsonMatch = raw.match(/\{[\s\S]*\}/);
+  if (!jsonMatch) {
+    throw new Error("Aucun JSON valide trouvé dans la réponse d'Ollama");
+  }
+
+  const parsed = JSON.parse(jsonMatch[0]);
+
+  if (!parsed.summary || !Array.isArray(parsed.events) || parsed.events.length === 0) {
+    throw new Error("Structure JSON invalide reçue d'Ollama");
+  }
+
+  return { summary: parsed.summary, events: parsed.events };
+}
+
+function buildExpeditionReportTemplate({ zone, durationSeconds, xpEarned, characterName }) {
   const minutes = Math.max(1, Math.round(durationSeconds / 60));
   const pacing =
     minutes < 15
