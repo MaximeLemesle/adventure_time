@@ -1,0 +1,26 @@
+2026-04-10 10:45:28.641 CEST [2966] LOG:  starting PostgreSQL 18.3 (Homebrew) on aarch64-apple-darwin25.2.0, compiled by Apple clang version 17.0.0 (clang-1700.6.3.2), 64-bit
+2026-04-10 10:45:28.641 CEST [2966] LOG:  could not bind IPv4 address "127.0.0.1": Address already in use
+2026-04-10 10:45:28.641 CEST [2966] HINT:  Is another postmaster already running on port 5432? If not, wait a few seconds and retry.
+2026-04-10 10:45:28.641 CEST [2966] WARNING:  could not create listen socket for "127.0.0.1"
+2026-04-10 10:45:28.641 CEST [2966] FATAL:  could not create any TCP/IP sockets
+2026-04-10 10:45:28.642 CEST [2966] LOG:  database system is shut down
+2026-04-10 10:52:50.330 CEST [11431] LOG:  starting PostgreSQL 18.3 (Homebrew) on aarch64-apple-darwin25.2.0, compiled by Apple clang version 17.0.0 (clang-1700.6.3.2), 64-bit
+2026-04-10 10:52:50.331 CEST [11431] LOG:  listening on IPv4 address "127.0.0.1", port 5433
+2026-04-10 10:52:50.331 CEST [11431] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5433"
+2026-04-10 10:52:50.338 CEST [11437] LOG:  database system was shut down at 2026-04-10 10:45:28 CEST
+2026-04-10 10:52:50.345 CEST [11431] LOG:  database system is ready to accept connections
+2026-04-10 10:57:50.338 CEST [11435] LOG:  checkpoint starting: time
+2026-04-10 10:59:36.922 CEST [11435] LOG:  checkpoint complete: wrote 1054 buffers (6.4%), wrote 3 SLRU buffers; 1 WAL file(s) added, 0 removed, 0 recycled; write=106.570 s, sync=0.005 s, total=106.584 s; sync files=345, longest=0.001 s, average=0.001 s; distance=4979 kB, estimate=4979 kB; lsn=0/1C67F38, redo lsn=0/1C67EA8
+2026-04-10 11:12:50.926 CEST [11435] LOG:  checkpoint starting: time
+2026-04-10 11:12:52.251 CEST [11435] LOG:  checkpoint complete: wrote 13 buffers (0.1%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.321 s, sync=0.001 s, total=1.325 s; sync files=7, longest=0.001 s, average=0.001 s; distance=80 kB, estimate=4489 kB; lsn=0/1C7C168, redo lsn=0/1C7C110
+2026-04-10 11:17:50.252 CEST [11435] LOG:  checkpoint starting: time
+2026-04-10 11:17:51.779 CEST [11435] LOG:  checkpoint complete: wrote 15 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.521 s, sync=0.001 s, total=1.527 s; sync files=16, longest=0.001 s, average=0.001 s; distance=6 kB, estimate=4041 kB; lsn=0/1C7DA18, redo lsn=0/1C7D988
+2026-04-10 11:22:50.780 CEST [11435] LOG:  checkpoint starting: time
+2026-04-10 11:22:51.395 CEST [11435] LOG:  checkpoint complete: wrote 6 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.611 s, sync=0.001 s, total=0.616 s; sync files=7, longest=0.001 s, average=0.001 s; distance=2 kB, estimate=3637 kB; lsn=0/1C7F088, redo lsn=0/1C7E3F0
+2026-04-10 11:37:50.402 CEST [11435] LOG:  checkpoint starting: time
+2026-04-10 11:37:52.129 CEST [11435] PANIC:  could not open file "/Applications/Flutter/14_adventure_time_codex/.postgres-data/global/pg_control": No such file or directory
+2026-04-10 11:37:52.231 CEST [11431] LOG:  checkpointer process (PID 11435) was terminated by signal 6: Abort trap: 6
+2026-04-10 11:37:52.231 CEST [11431] LOG:  terminating any other active server processes
+2026-04-10 11:37:52.232 CEST [11431] LOG:  all server processes terminated; reinitializing
+2026-04-10 11:37:52.235 CEST [11431] FATAL:  could not stat data directory "/Applications/Flutter/14_adventure_time_codex/.postgres-data": No such file or directory
+2026-04-10 11:37:52.236 CEST [11431] LOG:  database system is shut down

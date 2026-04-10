@@ -1,0 +1,1 @@
+/opt/homebrew/Cellar/postgresql@18/18.3/bin/postgres "-D" "/Applications/Flutter/14_adventure_time_codex/.postgres-data" "-p" "5433" "-h" "127.0.0.1" "-k" "/tmp"

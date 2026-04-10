@@ -1,0 +1,73 @@
+export const zones = [
+  {
+    id: 1,
+    name: "Foret Enchantee",
+    slug: "foret-enchantee",
+    description: "Un bois ancien baigne d'une lumiere verte et calme.",
+    ambiance: "brume emeraude, feuilles hautes et murmures lointains",
+    minLevel: 1,
+    xpPerMinute: 8,
+    difficulty: "facile",
+    accent: "#6f8f57",
+  },
+  {
+    id: 2,
+    name: "Grotte de Cristal",
+    slug: "grotte-de-cristal",
+    description: "Une cavite froide ou les parois reflectent une lueur bleue.",
+    ambiance: "mineraux clairs, silence froid et eclats translucides",
+    minLevel: 2,
+    xpPerMinute: 11,
+    difficulty: "moyen",
+    accent: "#77a7b8",
+  },
+  {
+    id: 3,
+    name: "Ruines Anciennes",
+    slug: "ruines-anciennes",
+    description: "Des arches fendues et des steles usees par le temps.",
+    ambiance: "pierre chaude, poussiere sacree et vent lent",
+    minLevel: 4,
+    xpPerMinute: 15,
+    difficulty: "moyen",
+    accent: "#b38a56",
+  },
+  {
+    id: 4,
+    name: "Donjon des Ombres",
+    slug: "donjon-des-ombres",
+    description: "Une forteresse sombre ou chaque couloir pese sur le souffle.",
+    ambiance: "torches basses, metal froid et silence tendu",
+    minLevel: 6,
+    xpPerMinute: 20,
+    difficulty: "difficile",
+    accent: "#8a5c52",
+  },
+];
+
+export const skins = [
+  {
+    id: 1,
+    name: "Vagabond",
+    description: "Le premier pas hors du village.",
+    levelRequired: 1,
+  },
+  {
+    id: 2,
+    name: "Garde forestier",
+    description: "Une silhouette plus assuree, nee des longues marches.",
+    levelRequired: 3,
+  },
+  {
+    id: 3,
+    name: "Veilleur runique",
+    description: "Les expeditions laissent sur l'armure une trace mystique.",
+    levelRequired: 6,
+  },
+  {
+    id: 4,
+    name: "Chevalier dore",
+    description: "Une presence rare, forgee par la constance.",
+    levelRequired: 10,
+  },
+];
